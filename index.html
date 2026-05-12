@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="app-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <h1>WeatherDash</h1>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark/Light Mode">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <form id="search-form" class="search-bar">
+                    <i class="fa-solid fa-search search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+                
+                <div class="error-message" id="error-message">
+                    City not found. Please try again.
+                </div>
+
+                <div class="recent-searches" id="recent-searches">
+                    <!-- Recent searches injected via JS -->
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Dashboard Content (Hidden initially) -->
+            <div class="dashboard" id="dashboard" style="display: none;">
+                <!-- Current Weather -->
+                <section class="current-weather glass-card">
+                    <div class="header">
+                        <div>
+                            <h2 id="city-name">City Name</h2>
+                            <p id="current-date">Day, Date Time</p>
+                        </div>
+                        <div class="weather-icon-large" id="current-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="temp-display">
+                        <h1 id="temperature">--°C</h1>
+                        <p class="condition" id="weather-condition">Condition</p>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <div>
+                                <p class="label">Humidity</p>
+                                <p class="value" id="humidity">--%</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <div>
+                                <p class="label">Wind Speed</p>
+                                <p class="value" id="wind-speed">-- km/h</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div>
+                                <p class="label">Pressure</p>
+                                <p class="value" id="pressure">-- hPa</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-eye"></i>
+                            <div>
+                                <p class="label">Visibility</p>
+                                <p class="value" id="visibility">-- km</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5-Day Forecast -->
+                <section class="forecast-section">
+                    <h3>5-Day Forecast</h3>
+                    <div class="forecast-container" id="forecast-container">
+                        <!-- Forecast cards injected via JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with <i class="fa-solid fa-heart"></i> using Open-Meteo API</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
